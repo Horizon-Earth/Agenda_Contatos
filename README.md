@@ -29,6 +29,10 @@ O **Agenda de Contatos** é uma aplicação desktop que permite cadastrar e admi
 - Remoção de contatos.
 - Persistência dos dados no MySQL.
 
+## Integração e equipe
+
+A Agenda pode ser executada de forma independente. Sua abertura pelo menu do [LoginSystem](https://github.com/Horizon-Earth/LoginSystem) ainda não aparece na versão publicada. Consulte a [equipe e a divisão de funções](docs/equipe.md).
+
 ## 🛠 Tecnologias
 
 - **Java 17** — linguagem de programação.
