@@ -1,130 +1,45 @@
-<div align="center">
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/contatos.svg" width="48" height="48" alt="">
 
-# 📇 Agenda de Contatos
+# Agenda de Contatos
 
-**Aplicação desktop para gerenciamento de contatos**
+**Organize seus contatos sem depender de uma planilha.** Aplicativo desktop em JavaFX e MySQL · versão **4.1.2**.
 
-![Versão](https://img.shields.io/badge/vers%C3%A3o-4.1.2-blue)
-![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
-![JavaFX](https://img.shields.io/badge/JavaFX-17-2C5AA0)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
-![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
+[Como executar](#como-executar) · [Banco de dados](database/README.md) · [Documentação](docs/README.md) · [Horizon Earth](https://github.com/Horizon-Earth)
 
-Desenvolvido em Java com JavaFX, JDBC e banco de dados MySQL.
+## O que dá pra fazer
 
-</div>
+Cadastre nome, telefone e e-mail, encontre contatos pelo nome, edite os dados e remova registros. O e-mail é opcional; as alterações ficam no MySQL.
 
----
+![Mockup da agenda: formulário de contato, busca e tabela](docs/ui-ux/mockups/agenda.svg)
 
-## 📝 Sobre o projeto
+## Como executar
 
-O **Agenda de Contatos** é uma aplicação desktop que permite cadastrar e administrar contatos em um banco de dados MySQL. A interface é desenvolvida com JavaFX, enquanto o acesso e a manipulação dos dados são realizados por JDBC.
-
-## 🎯 Funcionalidades
-
-- Cadastro de contatos.
-- Listagem dos contatos cadastrados.
-- Busca de contatos por nome.
-- Edição de informações.
-- Remoção de contatos.
-- Persistência dos dados no MySQL.
-
-## Integração e equipe
-
-A Agenda pode ser executada de forma independente. Sua abertura pelo menu do [LoginSystem](https://github.com/Horizon-Earth/LoginSystem) ainda não aparece na versão publicada. Consulte a [equipe e a divisão de funções](docs/equipe.md).
-
-## 🛠 Tecnologias
-
-- **Java 17** — linguagem de programação.
-- **JavaFX 17** — interface gráfica.
-- **MySQL** — banco de dados relacional.
-- **JDBC / MySQL Connector/J** — comunicação com o banco.
-- **Maven** — gerenciamento de dependências e execução.
-- **JUnit 5** — testes automatizados.
-
-## ⚙️ Requisitos
-
-Antes de executar o projeto, instale:
-
-- JDK 17.
-- Maven.
-- MySQL Server.
-
-## 🗄️ Banco de dados
-
-A aplicação utiliza o banco `agenda_contatos` e a tabela `contatos`.
-
-Com o MySQL em execução, crie a estrutura do banco utilizando o script:
-
-```bash
-mysql -u root -p < database/scripts/schema.sql
-```
-
-A conexão está configurada para `localhost:3306`, com o usuário `root`. A senha é obtida pela variável de ambiente `DB_SENHA`.
-
-No Linux, configure a variável no terminal:
-
-```bash
-export DB_SENHA="sua_senha"
-```
-
-Não compartilhe nem versione senhas ou credenciais pessoais.
-
-## 🚀 Como executar
-
-Clone o repositório e acesse a pasta:
+1. Instale **JDK 17**, **Maven** e **MySQL Server**.
+2. Clone o repositório e, na raiz do projeto, crie o banco:
 
 ```bash
 git clone https://github.com/Horizon-Earth/Agenda_Contatos.git
 cd Agenda_Contatos
+mysql -u root -p < database/scripts/schema.sql
 ```
 
-Após configurar o banco de dados e a variável `DB_SENHA`, execute:
+3. Em Bash, configure `DB_SENHA` sem deixar a senha visível e rode a aplicação. O código usa `root` em `localhost:3306`:
 
 ```bash
+read -rsp 'Senha do MySQL: ' DB_SENHA; echo
+export DB_SENHA
 mvn clean javafx:run
 ```
 
-## 🧪 Testes
+Nunca publique a senha no GitHub. Para rodar os testes, use `mvn test`.
 
-Para executar os testes automatizados:
+## Onde encontrar cada coisa
 
-```bash
-mvn test
-```
+- [Código e testes](src/README.md): interface, regras e acesso ao banco.
+- [DER, DL e scripts](database/README.md): o que é guardado e como criar a tabela.
+- [Interface e estilos](resources/README.md): componentes, imagens e arquivos JavaFX.
+- [Apresentação e demonstração](docs/presentations/README.md) e [equipe](docs/equipe.md).
 
-## 📂 Organização do projeto
+A Agenda roda de forma independente. O menu do [LoginSystem](https://github.com/Horizon-Earth/LoginSystem) ainda não abre este módulo na versão publicada.
 
-```text
-Agenda_Contatos/
-├── database/
-│   └── scripts/
-│       └── schema.sql
-├── docs/
-├── resources/
-├── src/
-│   ├── main/
-│   └── test/
-├── .gitignore
-├── LICENSE
-├── pom.xml
-└── README.md
-```
-
-## 🔒 Segurança
-
-- As operações SQL utilizam `PreparedStatement`.
-- A senha do banco é lida por variável de ambiente.
-- Credenciais pessoais não devem ser adicionadas ao repositório.
-
-## 📄 Licença
-
-Distribuído sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE).
-
----
-
-<div align="center">
-
-**Horizon Earth**
-
-</div>
+[Licença MIT](LICENSE).

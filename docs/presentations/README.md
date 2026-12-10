@@ -1,4 +1,10 @@
-# Slides da Agenda de Contatos
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/guia.svg" width="34" height="34" alt="">
+
+# Apresentação e demonstração
+
+[Agenda de Contatos](../../README.md) · [Documentação do projeto](../README.md)
+
+Use o roteiro para preparar o pitch e a demonstração.
 
 1. **Problema:** contatos espalhados dificultam localizar e corrigir informações.
 2. **Solução e POO:** `Contato` descreve o registro; `PrimaryController` trata a interface; `ContatoDAO` grava e consulta; `Conexao` abre o acesso ao MySQL.
