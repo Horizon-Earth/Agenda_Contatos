@@ -1,13 +1,12 @@
-# 📁 DL
+# Modelo lógico da Agenda de Contatos
 
-Diagrama lógico, tabelas, campos, chaves e relacionamentos do banco.
+Banco: `agenda_contatos`. Tabela: `contatos`.
 
-## Arquivos desta pasta
+| Coluna | Tipo | Regra |
+| --- | --- | --- |
+| `id` | INT | Chave primária autoincremental |
+| `nome` | VARCHAR(100) | Obrigatório |
+| `telefone` | VARCHAR(20) | Obrigatório |
+| `email` | VARCHAR(100) | Opcional |
 
-| Arquivo | Finalidade |
-| :--- | :--- |
-| [Agenda_Contatos_DL.txt](Agenda_Contatos_DL.txt) | Arquivo de txt relacionado ao projeto. |
-
----
-
-[← Visão geral do projeto](../../README.md) · [Pasta anterior](../README.md)
+[Modelo em texto](Agenda_Contatos_DL.txt) · [SQL de referência](../scripts/schema.sql).
