@@ -1,4 +1,8 @@
-# Modelo lógico da Agenda de Contatos
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/dados.svg" width="34" height="34" alt="">
+
+# Modelo lógico (DL)
+
+[Agenda de Contatos](../../README.md) · [Dados e persistência](../README.md)
 
 Banco: `agenda_contatos`. Tabela: `contatos`.
 
