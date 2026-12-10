@@ -4,7 +4,7 @@
 
 **Aplicação desktop para gerenciamento de contatos**
 
-![Versão](https://img.shields.io/badge/vers%C3%A3o-1.0.0-blue)
+![Versão](https://img.shields.io/badge/vers%C3%A3o-4.1.2-blue)
 ![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
 ![JavaFX](https://img.shields.io/badge/JavaFX-17-2C5AA0)
 ![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
