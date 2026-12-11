@@ -1,13 +1,10 @@
-# 📁 images
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/contatos.svg" width="34" height="34" alt="">
 
-Imagens e texturas utilizadas na interface ou na cena 3D.
+# Imagens
 
-## 📌 Aguardando conteúdo
+[Agenda de Contatos](../../README.md) · [Imagens e recursos visuais](../README.md)
 
-As imagens usadas atualmente estão em `resources/com/mycompany/agendacontatos/images/`. Esta pasta está reservada para futuros recursos compartilhados.
+- [Imagem de fundo original usada pela interface](../com/mycompany/agendacontatos/images/fundo.png). O arquivo permanece no caminho que o aplicativo carrega.
+- [Representação visual da tela](../../docs/ui-ux/mockups/agenda.svg), para documentação e apresentação.
 
-O `.gitkeep` foi usado para manter a pasta versionada enquanto estava vazia. Ele é apenas um marcador; não contém dados do projeto.
-
----
-
-[← Visão geral do projeto](../../README.md) · [Pasta anterior](../README.md)
+![Ilustração da Agenda para a apresentação](agenda-ilustracao.svg)

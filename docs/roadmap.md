@@ -1,9 +1,6 @@
-# Próximos passos
+# Recursos e entregáveis da Agenda
 
-- [x] CRUD e busca com JavaFX.
-- [x] Estrutura do guia e integração Maven/NetBeans.
-- [ ] Confirmar JavaFX com o professor (o guia exige Swing).
-- [ ] Projetar DER e diagrama lógico.
-- [ ] Implementar persistência MySQL e testes de integração.
-- [ ] Registrar integrantes e responsabilidades.
-- [ ] Capturar imagens reais e preparar apresentação.
+- **Gerenciamento de contatos:** cadastro, listagem, busca, edição e remoção com interface JavaFX.
+- **Persistência MySQL:** [DER, modelo lógico e scripts](../database/README.md).
+- **Execução e testes:** [instruções para instalar e executar](../README.md#como-executar) e [casos de teste](../src/test/java/com/mycompany/agendacontatos/README.md).
+- **Apresentação:** [interface e protótipos](ui-ux/README.md), [roteiro de demonstração](presentations/README.md) e [equipe](equipe.md).

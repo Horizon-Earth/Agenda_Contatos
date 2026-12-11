@@ -1,13 +1,19 @@
-# 📁 DER
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/dados.svg" width="34" height="34" alt="">
 
-Diagramas Entidade-Relacionamento e arquivos editáveis de modelagem do banco.
+# Diagrama entidade-relacionamento (DER)
 
-## Arquivos desta pasta
+[Agenda de Contatos](../../README.md) · [Dados e persistência](../README.md)
 
-| Arquivo | Finalidade |
-| :--- | :--- |
-| [Agenda_Contatos.mwb](Agenda_Contatos.mwb) | Modelo editável do banco no MySQL Workbench. |
+O banco possui uma única entidade no [schema publicado](../scripts/schema.sql). Não há chave estrangeira nem relacionamento com os usuários do LoginSystem.
 
----
+```mermaid
+erDiagram
+    CONTATOS {
+        int id PK
+        varchar nome
+        varchar telefone
+        varchar email
+    }
+```
 
-[← Visão geral do projeto](../../README.md) · [Pasta anterior](../README.md)
+[Arquivo editável no MySQL Workbench](Agenda_Contatos.mwb) · [Modelo lógico](../DL/README.md).

@@ -1,13 +1,11 @@
-# 📁 mockups
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/guia.svg" width="34" height="34" alt="">
 
-Representações visuais detalhadas da aparência das telas.
+# Propostas visuais
 
-## 📌 Aguardando conteúdo
+[Agenda de Contatos](../../../README.md) · [Interface e experiência de uso](../README.md)
 
-Ainda não foram adicionadas representações detalhadas das telas.
+Veja a aparência proposta para a interface.
 
-O `.gitkeep` foi usado para manter a pasta versionada enquanto estava vazia. Ele é apenas um marcador; não contém dados do projeto.
+![Mockup da agenda](agenda.svg)
 
----
-
-[← Visão geral do projeto](../../../README.md) · [Pasta anterior](../README.md)
+Representação baseada no FXML atual: formulário, ações, busca e tabela. É um mockup, não uma captura de tela.

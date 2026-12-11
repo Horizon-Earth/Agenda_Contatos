@@ -1,126 +1,114 @@
-<div align="center">
+<p align="left">
+  <img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/contatos.svg" width="48" height="48" alt="Ícone da Agenda de Contatos">
+</p>
 
-# 📇 Agenda de Contatos
+# Agenda de Contatos
 
-**Aplicação desktop para gerenciamento de contatos**
+**Organize seus contatos em uma aplicação desktop.** Projeto desenvolvido em Java, JavaFX e MySQL · versão **4.1.2**.
 
-![Versão](https://img.shields.io/badge/vers%C3%A3o-4.1.2-blue)
-![Java](https://img.shields.io/badge/Java-17-ED8B00?logo=openjdk&logoColor=white)
-![JavaFX](https://img.shields.io/badge/JavaFX-17-2C5AA0)
-![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
-![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-green)
+[Como executar](#como-executar) · [Funcionalidades](#funcionalidades) · [Banco de dados](database/README.md) · [Documentação](docs/README.md) · [Horizon Earth](https://github.com/Horizon-Earth)
 
-Desenvolvido em Java com JavaFX, JDBC e banco de dados MySQL.
+## Objetivo
 
-</div>
+Disponibilizar uma aplicação para cadastrar e administrar contatos, aplicando conceitos de Programação Orientada a Objetos e persistindo os registros em um banco de dados MySQL.
 
----
+## Funcionalidades
 
-## 📝 Sobre o projeto
+- Cadastrar contatos com nome, telefone e e-mail.
+- Listar os contatos cadastrados.
+- Pesquisar contatos pelo nome.
+- Selecionar e editar os dados de um contato.
+- Remover contatos com confirmação.
+- Armazenar os registros no MySQL.
 
-O **Agenda de Contatos** é uma aplicação desktop que permite cadastrar e administrar contatos em um banco de dados MySQL. A interface é desenvolvida com JavaFX, enquanto o acesso e a manipulação dos dados são realizados por JDBC.
+## Demonstração visual
 
-## 🎯 Funcionalidades
+![Mockup da Agenda de Contatos com formulário, busca e tabela](docs/ui-ux/mockups/agenda.svg)
 
-- Cadastro de contatos.
-- Listagem dos contatos cadastrados.
-- Busca de contatos por nome.
-- Edição de informações.
-- Remoção de contatos.
-- Persistência dos dados no MySQL.
+<sub>A imagem é um mockup de interface para apresentar a proposta visual do projeto.</sub>
 
-## 🛠 Tecnologias
+## Tecnologias utilizadas
 
-- **Java 17** — linguagem de programação.
-- **JavaFX 17** — interface gráfica.
-- **MySQL** — banco de dados relacional.
-- **JDBC / MySQL Connector/J** — comunicação com o banco.
-- **Maven** — gerenciamento de dependências e execução.
-- **JUnit 5** — testes automatizados.
+- **Java 17**
+- **JavaFX** para a interface gráfica
+- **Maven** para gerenciamento de dependências e execução
+- **MySQL** para persistência dos contatos
+- **JUnit** para testes automatizados
 
-## ⚙️ Requisitos
+## Como executar
 
-Antes de executar o projeto, instale:
+### Requisitos
 
 - JDK 17.
 - Maven.
-- MySQL Server.
+- MySQL Server em execução.
 
-## 🗄️ Banco de dados
+### 1. Clonar o repositório
 
-A aplicação utiliza o banco `agenda_contatos` e a tabela `contatos`.
-
-Com o MySQL em execução, crie a estrutura do banco utilizando o script:
-
-```bash
-mysql -u root -p < database/scripts/schema.sql
-```
-
-A conexão está configurada para `localhost:3306`, com o usuário `root`. A senha é obtida pela variável de ambiente `DB_SENHA`.
-
-No Linux, configure a variável no terminal:
-
-```bash
-export DB_SENHA="sua_senha"
-```
-
-Não compartilhe nem versione senhas ou credenciais pessoais.
-
-## 🚀 Como executar
-
-Clone o repositório e acesse a pasta:
-
-```bash
+~~~bash
 git clone https://github.com/Horizon-Earth/Agenda_Contatos.git
 cd Agenda_Contatos
-```
+~~~
 
-Após configurar o banco de dados e a variável `DB_SENHA`, execute:
+### 2. Criar o banco de dados
 
-```bash
+~~~bash
+mysql -u root -p < database/scripts/schema.sql
+~~~
+
+O comando solicita a senha do usuário `root` do MySQL. O script cria a estrutura necessária para a Agenda.
+
+### 3. Configurar a senha e executar
+
+Em Bash, configure a variável de ambiente `DB_SENHA` sem gravar a senha no repositório:
+
+~~~bash
+read -rsp 'Senha do MySQL: ' DB_SENHA; echo
+export DB_SENHA
 mvn clean javafx:run
-```
+~~~
 
-## 🧪 Testes
+O código utiliza o usuário `root` em `localhost:3306`. Nunca publique credenciais no GitHub.
 
-Para executar os testes automatizados:
+### 4. Executar os testes
 
-```bash
+~~~bash
 mvn test
-```
+~~~
 
-## 📂 Organização do projeto
+## Organização do repositório
 
-```text
+~~~text
 Agenda_Contatos/
-├── database/
-│   └── scripts/
-│       └── schema.sql
-├── docs/
-├── resources/
-├── src/
-│   ├── main/
-│   └── test/
-├── .gitignore
+├── README.md
 ├── LICENSE
+├── .gitignore
 ├── pom.xml
-└── README.md
-```
+├── src/
+│   ├── main/java/   # Código-fonte Java
+│   └── test/java/   # Testes automatizados
+├── resources/       # FXML, estilos, imagens e ícones
+├── database/        # DER, diagrama lógico e scripts SQL
+├── docs/            # UML, arquitetura, UI/UX e apresentações
+└── support/         # Documentos e tutoriais de apoio
+~~~
 
-## 🔒 Segurança
+## Documentação
 
-- As operações SQL utilizam `PreparedStatement`.
-- A senha do banco é lida por variável de ambiente.
-- Credenciais pessoais não devem ser adicionadas ao repositório.
+- [Visão geral da documentação](docs/README.md)
+- [Código-fonte e testes](src/README.md)
+- [Banco de dados, DER, DL e scripts](database/README.md)
+- [Diagrama de arquitetura](docs/diagrams/README.md)
+- [Diagrama de classes](docs/uml/README.md)
+- [Wireframes, mockups e protótipo](docs/ui-ux/README.md)
+- [Equipe e histórico de contribuições](docs/equipe.md)
+- [Roteiro de apresentação](docs/presentations/README.md)
+- [Materiais de apoio](support/README.md)
 
-## 📄 Licença
+## Equipe
 
-Distribuído sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE).
+A Agenda faz parte dos projetos da **Horizon Earth**. Consulte os [integrantes e suas funções no perfil da organização](https://github.com/Horizon-Earth#equipe). O histórico de commits deste repositório registra as alterações realizadas no projeto.
 
----
+## Licença
 
-<div align="center">
-
-**Horizon Earth**
-
-</div>
+Este projeto está sob a [licença MIT](LICENSE).

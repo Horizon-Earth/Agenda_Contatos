@@ -1,14 +1,14 @@
-# 📁 agendacontatos
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/contatos.svg" width="34" height="34" alt="">
 
-Testes automatizados e pacotes usados para validar o comportamento da agenda.
+# Casos de teste da Agenda
 
-## Arquivos desta pasta
+[Agenda de Contatos](../../../../../../README.md) · [Pacotes da Agenda](../README.md)
+
+Testes automatizados da Agenda. Na raiz do projeto, use `mvn test` para rodá-los.
+
+## Arquivos e finalidade
 
 | Arquivo | Finalidade |
 | :--- | :--- |
-| [AgendaTest.java](AgendaTest.java) | Classe AgendaTest do projeto. |
-| [InterfaceTest.java](InterfaceTest.java) | Classe InterfaceTest do projeto. |
-
----
-
-[← Visão geral do projeto](../../../../../../README.md) · [Pasta anterior](../README.md)
+| [AgendaTest.java](AgendaTest.java) | Testes da lógica de contatos. |
+| [InterfaceTest.java](InterfaceTest.java) | Testes da camada de interface. |

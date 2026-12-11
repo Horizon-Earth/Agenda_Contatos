@@ -1,13 +1,9 @@
-# 📁 icons
+<img src="https://raw.githubusercontent.com/Horizon-Earth/.github/main/profile/assets/icones/contatos.svg" width="34" height="34" alt="">
 
-Ícones utilizados nas interfaces e nas janelas da aplicação.
+# Ícones
 
-## 📌 Aguardando conteúdo
+[Agenda de Contatos](../../README.md) · [Imagens e recursos visuais](../README.md)
 
-Os materiais previstos para esta pasta ainda não foram adicionados ao repositório.
+![Ícone de contatos](contatos.svg)
 
-O `.gitkeep` foi usado para manter a pasta versionada enquanto estava vazia. Ele é apenas um marcador; não contém dados do projeto.
-
----
-
-[← Visão geral do projeto](../../README.md) · [Pasta anterior](../README.md)
+Ícone vetorial para materiais de apresentação da Agenda de Contatos.
