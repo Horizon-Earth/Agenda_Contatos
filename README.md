@@ -41,8 +41,8 @@ Disponibilizar uma aplicação para cadastrar e administrar contatos, aplicando 
 
 - JDK 17 ou superior.
 - Maven.
-- MySQL Server em execução.
-- Cliente de linha de comando do MySQL.
+- MySQL Server instalado e em execução.
+- Cliente de linha de comando do MySQL (mysql e mysqladmin).
 - Bash.
 
 ### 1. Clonar o repositório
@@ -60,11 +60,17 @@ Execute:
 bash iniciar.sh
 ~~~
 
-O script solicita a senha do usuário `agenda_user`, verifica a conexão com o banco `agenda_contatos`, garante a existência da tabela `contatos` e inicia o JavaFX. Não solicita a senha do root nem recria usuários a cada execução.
+O script solicita duas senhas: a senha do usuário administrativo **root** do MySQL e a senha que será utilizada pelo usuário **agenda_user**. Essa senha não é a senha do usuário do Linux nem exige o uso de sudo.
 
-Antes da primeira execução, o banco `agenda_contatos` e o usuário `agenda_user` precisam estar criados no MySQL. Esse usuário deve ter permissões para consultar, cadastrar, editar e remover contatos, além de criar a tabela `contatos` caso ela ainda não exista. A senha é mantida fora do código-fonte e disponibilizada à aplicação pela variável de ambiente `DB_SENHA`.
+Com a autenticação administrativa, o script:
 
-O servidor MySQL precisa estar instalado e em execução.
+1. Cria o banco de dados **agenda_contatos**, caso ainda não exista.
+2. Cria o usuário **agenda_user**, caso ainda não exista.
+3. Concede ao usuário as permissões necessárias para a aplicação e atualiza sua senha com a informada.
+4. Executa o script **database/scripts/schema.sql** para garantir a existência da tabela **contatos**.
+5. Disponibiliza a senha de **agenda_user** à aplicação pela variável de ambiente **DB_SENHA** e inicia o JavaFX pelo Maven.
+
+O servidor MySQL precisa estar instalado e ativo, e o usuário **root** do MySQL deve permitir autenticação pela senha informada.
 
 ### 3. Executar os testes
 
