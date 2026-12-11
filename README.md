@@ -23,7 +23,7 @@ Disponibilizar uma aplicação para cadastrar e administrar contatos, aplicando 
 
 ## Demonstração visual
 
-![Mockup da Agenda de Contatos com formulário, busca e tabela](docs/ui-ux/mockups/agenda.svg)
+![Mockup da Agenda de Contatos com formulário, busca e tabela](docs/ui-ux/mockups/agenda.png)
 
 <sub>A imagem é um mockup de interface para apresentar a proposta visual do projeto.</sub>
 
