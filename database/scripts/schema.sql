@@ -1,5 +1,3 @@
-CREATE DATABASE IF NOT EXISTS agenda_contatos;
-
 USE agenda_contatos;
 
 CREATE TABLE IF NOT EXISTS contatos (
