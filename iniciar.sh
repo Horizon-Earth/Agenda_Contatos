@@ -16,7 +16,7 @@ fi
 VERSAO_JAVA=$(java -version 2>&1 | head -n 1 | cut -d '"' -f 2)
 VERSAO_MAJOR=$(echo "$VERSAO_JAVA" | cut -d '.' -f 1)
 
-if [ "$VERSAO_MAJOR" -lt 17 ]; then
+if ! [[ "$VERSAO_MAJOR" =~ ^[0-9]+$ ]] || [ "$VERSAO_MAJOR" -lt 17 ]; then
     echo "ERRO: É necessário Java 17 ou superior."
     exit 1
 fi
@@ -26,8 +26,8 @@ if ! command -v mvn >/dev/null 2>&1; then
     exit 1
 fi
 
-if ! command -v mysql >/dev/null 2>&1; then
-    echo "ERRO: Cliente MySQL não está instalado."
+if ! command -v mysql >/dev/null 2>&1 || ! command -v mysqladmin >/dev/null 2>&1; then
+    echo "ERRO: O cliente MySQL não está instalado."
     exit 1
 fi
 
@@ -44,6 +44,11 @@ echo
 read -r -s -p "Digite a senha para agenda_user: " DB_SENHA
 echo
 
+if [ -z "$DB_SENHA" ]; then
+    echo "ERRO: A senha de agenda_user não pode ficar vazia."
+    exit 1
+fi
+
 ARQUIVO_CREDENCIAIS=$(mktemp)
 ARQUIVO_SQL=$(mktemp)
 
@@ -51,8 +56,11 @@ trap 'rm -f "$ARQUIVO_CREDENCIAIS" "$ARQUIVO_SQL"' EXIT
 
 chmod 600 "$ARQUIVO_CREDENCIAIS" "$ARQUIVO_SQL"
 
-SENHA_ROOT_SQL=${SENHA_ROOT//\\/\\\\}
-SENHA_ROOT_SQL=${SENHA_ROOT_SQL//\'/\'\'}
+SENHA_ROOT_OPCOES=${SENHA_ROOT//\\/\\\\}
+SENHA_ROOT_OPCOES=${SENHA_ROOT_OPCOES//\"/\\\"}
+
+DB_SENHA_OPCOES=${DB_SENHA//\\/\\\\}
+DB_SENHA_OPCOES=${DB_SENHA_OPCOES//\"/\\\"}
 
 DB_SENHA_SQL=${DB_SENHA//\\/\\\\}
 DB_SENHA_SQL=${DB_SENHA_SQL//\'/\'\'}
@@ -60,7 +68,7 @@ DB_SENHA_SQL=${DB_SENHA_SQL//\'/\'\'}
 cat > "$ARQUIVO_CREDENCIAIS" <<EOF
 [client]
 user=root
-password="$SENHA_ROOT"
+password="$SENHA_ROOT_OPCOES"
 host=localhost
 EOF
 
@@ -73,13 +81,13 @@ cat > "$ARQUIVO_SQL" <<EOF
 CREATE DATABASE IF NOT EXISTS agenda_contatos;
 
 CREATE USER IF NOT EXISTS 'agenda_user'@'localhost'
-IDENTIFIED BY '${DB_SENHA_SQL}';
+IDENTIFIED BY '$DB_SENHA_SQL';
 
 GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX
 ON agenda_contatos.* TO 'agenda_user'@'localhost';
 
 ALTER USER 'agenda_user'@'localhost'
-IDENTIFIED BY '${DB_SENHA_SQL}';
+IDENTIFIED BY '$DB_SENHA_SQL';
 EOF
 
 echo "Configurando banco de dados..."
@@ -89,7 +97,7 @@ mysql --defaults-extra-file="$ARQUIVO_CREDENCIAIS" < "$ARQUIVO_SQL"
 cat > "$ARQUIVO_CREDENCIAIS" <<EOF
 [client]
 user=agenda_user
-password="$DB_SENHA"
+password="$DB_SENHA_OPCOES"
 host=localhost
 EOF
 
