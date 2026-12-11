@@ -39,9 +39,11 @@ Disponibilizar uma aplicação para cadastrar e administrar contatos, aplicando 
 
 ### Requisitos
 
-- JDK 17.
+- JDK 17 ou superior.
 - Maven.
 - MySQL Server em execução.
+- Cliente de linha de comando do MySQL.
+- Bash.
 
 ### 1. Clonar o repositório
 
@@ -50,27 +52,21 @@ git clone https://github.com/Horizon-Earth/Agenda_Contatos.git
 cd Agenda_Contatos
 ~~~
 
-### 2. Criar o banco de dados
+### 2. Inicializar a aplicação
+
+Execute:
 
 ~~~bash
-mysql -u root -p < database/scripts/schema.sql
+bash iniciar.sh
 ~~~
 
-O comando solicita a senha do usuário `root` do MySQL. O script cria a estrutura necessária para a Agenda.
+O script solicita a senha administrativa do MySQL e a senha que será utilizada pelo usuário próprio da aplicação, `agenda_user`. Em seguida, prepara o banco `agenda_contatos`, cria ou atualiza a tabela `contatos`, valida as credenciais da aplicação e inicia o JavaFX.
 
-### 3. Configurar a senha e executar
+O usuário `agenda_user` recebe somente as permissões necessárias para consultar, cadastrar, editar e remover contatos. A senha é mantida fora do código-fonte e disponibilizada à aplicação pela variável de ambiente `DB_SENHA`.
 
-Em Bash, configure a variável de ambiente `DB_SENHA` sem gravar a senha no repositório:
+O servidor MySQL precisa estar instalado e em execução. O usuário administrativo utilizado na configuração precisa conseguir autenticar por senha em `localhost`.
 
-~~~bash
-read -rsp 'Senha do MySQL: ' DB_SENHA; echo
-export DB_SENHA
-mvn clean javafx:run
-~~~
-
-O código utiliza o usuário `root` em `localhost:3306`. Nunca publique credenciais no GitHub.
-
-### 4. Executar os testes
+### 3. Executar os testes
 
 ~~~bash
 mvn test
