@@ -87,14 +87,10 @@ cat > "$ARQUIVO_SQL" <<EOF
 CREATE DATABASE IF NOT EXISTS agenda_contatos
     CHARACTER SET utf8mb4;
 
-CREATE USER IF NOT EXISTS 'agenda_user'@'localhost'
-IDENTIFIED BY '$DB_SENHA_SQL';
+DROP USER IF EXISTS 'agenda_user'@'localhost';
 
-ALTER USER 'agenda_user'@'localhost'
+CREATE USER 'agenda_user'@'localhost'
 IDENTIFIED BY '$DB_SENHA_SQL';
-
-REVOKE CREATE, ALTER, INDEX
-ON agenda_contatos.* FROM 'agenda_user'@'localhost';
 
 GRANT SELECT, INSERT, UPDATE, DELETE
 ON agenda_contatos.* TO 'agenda_user'@'localhost';
