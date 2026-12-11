@@ -90,6 +90,19 @@ class AgendaTest {
         }
 
         @Override
+        public List<Contato> buscarPorNome(String texto) {
+            String busca = texto.trim().toLowerCase(java.util.Locale.ROOT);
+
+            if (busca.isEmpty()) {
+                return listar();
+            }
+
+            return contatos.stream()
+                    .filter(contato -> contato.getNome().toLowerCase(java.util.Locale.ROOT).contains(busca))
+                    .toList();
+        }
+
+        @Override
         public void editar(Contato contato) {
         }
 
