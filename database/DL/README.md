@@ -6,11 +6,19 @@
 
 Banco: `agenda_contatos`. Tabela: `contatos`.
 
+## Diagrama
+
+![Diagrama lógico da tabela contatos](Agenda_Contatos_DL.svg)
+
+## Estrutura da tabela
+
 | Coluna | Tipo | Regra |
 | --- | --- | --- |
-| `id` | INT | Chave primária autoincremental |
+| `id` | INT | Chave primária e autoincremental |
 | `nome` | VARCHAR(100) | Obrigatório |
 | `telefone` | VARCHAR(20) | Obrigatório |
 | `email` | VARCHAR(100) | Opcional |
 
-[Modelo em texto](Agenda_Contatos_DL.txt) · [SQL de referência](../scripts/schema.sql).
+[SQL de referência](../scripts/schema.sql).
+
+A tabela `contatos` não possui chaves estrangeiras nem relacionamentos com outras tabelas.
