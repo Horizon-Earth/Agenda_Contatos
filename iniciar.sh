@@ -29,6 +29,13 @@ if ! command -v mvn >/dev/null 2>&1; then
     exit 1
 fi
 
+if ! mvn -version >/dev/null 2>&1; then
+    echo "ERRO: Não foi possível executar o Maven."
+    exit 1
+fi
+
+echo "Maven disponível."
+
 if ! command -v mysql >/dev/null 2>&1; then
     echo "ERRO: Cliente MySQL não está instalado."
     exit 1
