@@ -41,6 +41,13 @@ if ! command -v mysql >/dev/null 2>&1; then
     exit 1
 fi
 
+if ! mysql --version >/dev/null 2>&1; then
+    echo "ERRO: Não foi possível executar o cliente MySQL."
+    exit 1
+fi
+
+echo "Cliente MySQL disponível."
+
 echo "Verificando servidor MySQL..."
 
 if ! mysqladmin ping -h localhost --silent >/dev/null 2>&1; then
