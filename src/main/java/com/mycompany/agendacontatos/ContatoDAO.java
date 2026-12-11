@@ -157,7 +157,21 @@ public class ContatoDAO {
             comando.setString(3, contato.getEmail());
             comando.setInt(4, contato.getId());
 
-            comando.executeUpdate();
+            int registrosAlterados = comando.executeUpdate();
+
+            if (registrosAlterados == 0) {
+                String verificacaoSql = "SELECT 1 FROM contatos WHERE id = ?";
+
+                try (PreparedStatement verificacao = conexao.prepareStatement(verificacaoSql)) {
+                    verificacao.setInt(1, contato.getId());
+
+                    try (ResultSet resultado = verificacao.executeQuery()) {
+                        if (!resultado.next()) {
+                            throw new SQLException("O contato informado não existe mais no banco de dados.");
+                        }
+                    }
+                }
+            }
         }
     }
 
