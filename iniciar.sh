@@ -14,69 +14,90 @@ if ! command -v java >/dev/null 2>&1; then
 fi
 
 VERSAO_JAVA=$(java -version 2>&1 | head -n 1 | cut -d '"' -f 2)
-VERSAO_MAJOR=${VERSAO_JAVA%%.*}
+VERSAO_MAJOR=$(echo "$VERSAO_JAVA" | cut -d '.' -f 1)
 
-if [ -z "$VERSAO_MAJOR" ] || [ "$VERSAO_MAJOR" -lt 17 ]; then
+if [ "$VERSAO_MAJOR" -lt 17 ]; then
     echo "ERRO: É necessário Java 17 ou superior."
     exit 1
 fi
-
-echo "Java $VERSAO_JAVA detectado."
 
 if ! command -v mvn >/dev/null 2>&1; then
     echo "ERRO: Maven não está instalado."
     exit 1
 fi
 
-if ! mvn -version >/dev/null 2>&1; then
-    echo "ERRO: Não foi possível executar o Maven."
-    exit 1
-fi
-
-echo "Maven disponível."
-
 if ! command -v mysql >/dev/null 2>&1; then
     echo "ERRO: Cliente MySQL não está instalado."
     exit 1
 fi
-
-if ! mysql --version >/dev/null 2>&1; then
-    echo "ERRO: Não foi possível executar o cliente MySQL."
-    exit 1
-fi
-
-echo "Cliente MySQL disponível."
-
-echo "Verificando servidor MySQL..."
 
 if ! mysqladmin ping -h localhost --silent >/dev/null 2>&1; then
     echo "ERRO: O servidor MySQL não está respondendo."
     exit 1
 fi
 
-echo "Servidor MySQL disponível."
+echo "Solicitando acesso administrativo ao MySQL..."
 
-read -r -s -p "Digite a senha do MySQL para agenda_user: " DB_SENHA
+read -r -s -p "Digite a senha do MySQL para root: " SENHA_ROOT
 echo
 
-if [ -z "$DB_SENHA" ]; then
-    echo "ERRO: A senha não pode ficar vazia."
+read -r -s -p "Digite a senha para agenda_user: " DB_SENHA
+echo
+
+ARQUIVO_CREDENCIAIS=$(mktemp)
+ARQUIVO_SQL=$(mktemp)
+
+trap 'rm -f "$ARQUIVO_CREDENCIAIS" "$ARQUIVO_SQL"' EXIT
+
+chmod 600 "$ARQUIVO_CREDENCIAIS" "$ARQUIVO_SQL"
+
+SENHA_ROOT_SQL=${SENHA_ROOT//\\/\\\\}
+SENHA_ROOT_SQL=${SENHA_ROOT_SQL//\'/\'\'}
+
+DB_SENHA_SQL=${DB_SENHA//\\/\\\\}
+DB_SENHA_SQL=${DB_SENHA_SQL//\'/\'\'}
+
+cat > "$ARQUIVO_CREDENCIAIS" <<EOF
+[client]
+user=root
+password="$SENHA_ROOT"
+host=localhost
+EOF
+
+if ! mysql --defaults-extra-file="$ARQUIVO_CREDENCIAIS" -e "SELECT 1;" >/dev/null 2>&1; then
+    echo "ERRO: Não foi possível autenticar como root."
     exit 1
 fi
 
-export DB_SENHA
+cat > "$ARQUIVO_SQL" <<EOF
+CREATE DATABASE IF NOT EXISTS agenda_contatos;
 
-echo "Testando conexão com o banco..."
+CREATE USER IF NOT EXISTS 'agenda_user'@'localhost'
+IDENTIFIED BY '${DB_SENHA_SQL}';
 
-if ! MYSQL_PWD="$DB_SENHA" mysql -u agenda_user -D agenda_contatos -e "SELECT 1;" >/dev/null 2>&1; then
-    echo "ERRO: Não foi possível conectar ao banco de dados."
-    exit 1
-fi
+GRANT SELECT, INSERT, UPDATE, DELETE, CREATE, ALTER, INDEX
+ON agenda_contatos.* TO 'agenda_user'@'localhost';
 
-echo "Conexão estabelecida."
+ALTER USER 'agenda_user'@'localhost'
+IDENTIFIED BY '${DB_SENHA_SQL}';
+EOF
+
+echo "Configurando banco de dados..."
+
+mysql --defaults-extra-file="$ARQUIVO_CREDENCIAIS" < "$ARQUIVO_SQL"
+
+cat > "$ARQUIVO_CREDENCIAIS" <<EOF
+[client]
+user=agenda_user
+password="$DB_SENHA"
+host=localhost
+EOF
+
 echo "Preparando tabela..."
 
-MYSQL_PWD="$DB_SENHA" mysql -u agenda_user agenda_contatos < database/scripts/schema.sql
+mysql --defaults-extra-file="$ARQUIVO_CREDENCIAIS" agenda_contatos < database/scripts/schema.sql
+
+export DB_SENHA
 
 echo "Banco de dados preparado."
 echo "Iniciando aplicação..."
