@@ -1,5 +1,8 @@
-# Arquitetura
+# Arquitetura da Agenda
 
-O App carrega primary.fxml e seu controller. O controller lê os campos e chama Agenda. Agenda mantém os objetos Contato em memória. A tabela recebe o resultado de listar/buscar; editar e remover usam a mesma instância de Contato selecionada.
+1. `App` carrega a tela JavaFX definida em `primary.fxml`.
+2. `PrimaryController` lê os campos da tela, encaminha as ações para `Agenda` e atualiza a tabela.
+3. `Agenda` organiza as operações de cadastro, edição, busca e remoção de objetos `Contato`.
+4. `ContatoDAO` executa as consultas e atualizações usando JDBC. `Conexao` abre a conexão com o MySQL.
 
-resources/ é copiada para o classpath pelo Maven. Banco de dados ainda não participa desse fluxo.
+O Maven inclui os recursos da tela no classpath. Veja [o código da Agenda](../../src/main/java/com/mycompany/agendacontatos/README.md) e a [modelagem do banco](../../database/README.md).

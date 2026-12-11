@@ -40,6 +40,6 @@ Nunca publique a senha no GitHub. Para rodar os testes, use `mvn test`.
 - [Interface e estilos](resources/README.md): componentes, imagens e arquivos JavaFX.
 - [Apresentação e demonstração](docs/presentations/README.md) e [equipe](docs/equipe.md).
 
-A Agenda roda de forma independente. O menu do [LoginSystem](https://github.com/Horizon-Earth/LoginSystem) ainda não abre este módulo na versão publicada.
+A Agenda é o módulo da Horizon Earth para organizar contatos. O guia de execução acima explica como abrir o módulo e preparar seu banco.
 
 [Licença MIT](LICENSE).
