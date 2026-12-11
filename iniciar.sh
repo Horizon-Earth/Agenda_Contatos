@@ -13,6 +13,17 @@ if ! command -v java >/dev/null 2>&1; then
     exit 1
 fi
 
+VERSAO_JAVA=$(java -version 2>&1 | head -n 1 | cut -d '"' -f 2)
+
+VERSAO_MAJOR=$(echo "$VERSAO_JAVA" | cut -d '.' -f 1)
+
+if [ "$VERSAO_MAJOR" -lt 17 ]; then
+    echo "ERRO: É necessário Java 17 ou superior."
+    exit 1
+fi
+
+echo "Java $VERSAO_JAVA detectado."
+
 if ! command -v mvn >/dev/null 2>&1; then
     echo "ERRO: Maven não está instalado."
     exit 1
