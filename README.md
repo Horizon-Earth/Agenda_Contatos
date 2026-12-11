@@ -23,7 +23,7 @@ Disponibilizar uma aplicação para cadastrar e administrar contatos, aplicando 
 
 ## Demonstração visual
 
-![Mockup da Agenda de Contatos com formulário, busca e tabela](docs/ui-ux/mockups/agenda.svg)
+![Mockup da Agenda de Contatos com formulário, busca e tabela](docs/ui-ux/mockups/agenda.png)
 
 <sub>A imagem é um mockup de interface para apresentar a proposta visual do projeto.</sub>
 
@@ -39,9 +39,11 @@ Disponibilizar uma aplicação para cadastrar e administrar contatos, aplicando 
 
 ### Requisitos
 
-- JDK 17.
+- JDK 17 ou superior.
 - Maven.
 - MySQL Server em execução.
+- Cliente de linha de comando do MySQL.
+- Bash.
 
 ### 1. Clonar o repositório
 
@@ -50,27 +52,21 @@ git clone https://github.com/Horizon-Earth/Agenda_Contatos.git
 cd Agenda_Contatos
 ~~~
 
-### 2. Criar o banco de dados
+### 2. Inicializar a aplicação
+
+Execute:
 
 ~~~bash
-mysql -u root -p < database/scripts/schema.sql
+bash iniciar.sh
 ~~~
 
-O comando solicita a senha do usuário `root` do MySQL. O script cria a estrutura necessária para a Agenda.
+O script solicita a senha do usuário `agenda_user`, verifica a conexão com o banco `agenda_contatos`, garante a existência da tabela `contatos` e inicia o JavaFX. Não solicita a senha do root nem recria usuários a cada execução.
 
-### 3. Configurar a senha e executar
+Antes da primeira execução, o banco `agenda_contatos` e o usuário `agenda_user` precisam estar criados no MySQL. Esse usuário deve ter permissões para consultar, cadastrar, editar e remover contatos, além de criar a tabela `contatos` caso ela ainda não exista. A senha é mantida fora do código-fonte e disponibilizada à aplicação pela variável de ambiente `DB_SENHA`.
 
-Em Bash, configure a variável de ambiente `DB_SENHA` sem gravar a senha no repositório:
+O servidor MySQL precisa estar instalado e em execução.
 
-~~~bash
-read -rsp 'Senha do MySQL: ' DB_SENHA; echo
-export DB_SENHA
-mvn clean javafx:run
-~~~
-
-O código utiliza o usuário `root` em `localhost:3306`. Nunca publique credenciais no GitHub.
-
-### 4. Executar os testes
+### 3. Executar os testes
 
 ~~~bash
 mvn test
