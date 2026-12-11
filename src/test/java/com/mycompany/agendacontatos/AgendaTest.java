@@ -22,8 +22,10 @@ class AgendaTest {
 
         assertTrue(agenda.buscarContatos("Bryan").isEmpty());
         assertEquals("00456", agenda.buscarContatos("ana").get(0).getTelefone());
+        assertNull(pessoa.getEmail());
 
-        agenda.listarContatos().clear();
+        List<Contato> copia = agenda.listarContatos();
+        copia.clear();
 
         assertEquals(1, agenda.listarContatos().size());
 
@@ -44,12 +46,32 @@ class AgendaTest {
 
         assertThrows(
                 IllegalArgumentException.class,
+                () -> agenda.adicionarContato(new Contato(" ", "123", null))
+        );
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> agenda.adicionarContato(new Contato("Ana", " ", null))
+        );
+
+        assertThrows(
+                IllegalArgumentException.class,
                 () -> agenda.buscarContatos(null)
         );
 
         assertThrows(
                 IllegalArgumentException.class,
                 () -> agenda.editarContato(null, "Y", "2", "")
+        );
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> agenda.editarContato(
+                        new Contato("Ana", "123", null),
+                        "",
+                        "123",
+                        null
+                )
         );
     }
 
