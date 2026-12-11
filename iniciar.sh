@@ -13,8 +13,8 @@ if ! command -v java >/dev/null 2>&1; then
     exit 1
 fi
 
-VERSAO_JAVA=$(java -version 2>&1 | sed -n '1s/.*version "\\([^"]*\\)".*/\\1/p')
-VERSAO_MAJOR=$(printf '%s' "$VERSAO_JAVA" | sed 's/\\..*//')
+VERSAO_JAVA=$(java -version 2>&1 | awk -F '"' '/version/ { print $2; exit }')
+VERSAO_MAJOR=${VERSAO_JAVA%%.*}
 
 if [ -z "$VERSAO_MAJOR" ] || [ "$VERSAO_MAJOR" -lt 17 ]; then
     echo "ERRO: É necessário Java 17 ou superior."
