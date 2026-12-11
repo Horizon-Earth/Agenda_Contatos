@@ -21,4 +21,4 @@ Documentação produzida pela equipe sobre este projeto. Materiais externos de c
 | :--- | :--- |
 | [equipe.md](equipe.md) | Documento sobre equipe. |
 | [referencias.md](referencias.md) | Documento sobre referencias. |
-| [roadmap.md](roadmap.md) | Documento sobre roadmap. |
+| [Recursos e entregáveis da Agenda](roadmap.md) | Funcionalidades, execução, modelagem e materiais da apresentação. |
