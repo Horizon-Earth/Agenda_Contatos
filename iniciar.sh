@@ -2,6 +2,8 @@
 
 set -e
 
+cd "$(dirname "$0")"
+
 echo "=================================="
 echo "       AGENDA DE CONTATOS"
 echo "=================================="
@@ -35,9 +37,18 @@ echo
 
 export DB_SENHA
 
+echo "Testando conexão com o banco..."
+
+if ! MYSQL_PWD="$DB_SENHA" mysql -u agenda_user -D agenda_contatos -e "SELECT 1;" >/dev/null 2>&1; then
+    echo "ERRO: Não foi possível conectar ao banco de dados."
+    exit 1
+fi
+
+echo "Conexão estabelecida."
+
 echo "Preparando banco de dados..."
 
-mysql -u agenda_user -p"$DB_SENHA" < database/scripts/schema.sql
+MYSQL_PWD="$DB_SENHA" mysql -u agenda_user agenda_contatos < database/scripts/schema.sql
 
 echo "Banco de dados preparado."
 echo "Iniciando aplicação..."
