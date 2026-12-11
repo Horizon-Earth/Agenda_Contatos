@@ -60,11 +60,11 @@ Execute:
 bash iniciar.sh
 ~~~
 
-O script solicita a senha administrativa do MySQL e a senha que será utilizada pelo usuário próprio da aplicação, `agenda_user`. Em seguida, prepara o banco `agenda_contatos`, cria ou atualiza a tabela `contatos`, valida as credenciais da aplicação e inicia o JavaFX.
+O script solicita a senha do usuário `agenda_user`, verifica a conexão com o banco `agenda_contatos`, garante a existência da tabela `contatos` e inicia o JavaFX. Não solicita a senha do root nem recria usuários a cada execução.
 
-O usuário `agenda_user` recebe somente as permissões necessárias para consultar, cadastrar, editar e remover contatos. A senha é mantida fora do código-fonte e disponibilizada à aplicação pela variável de ambiente `DB_SENHA`.
+Antes da primeira execução, o banco `agenda_contatos` e o usuário `agenda_user` precisam estar criados no MySQL. Esse usuário deve ter permissões para consultar, cadastrar, editar e remover contatos, além de criar a tabela `contatos` caso ela ainda não exista. A senha é mantida fora do código-fonte e disponibilizada à aplicação pela variável de ambiente `DB_SENHA`.
 
-O servidor MySQL precisa estar instalado e em execução. O usuário administrativo utilizado na configuração precisa conseguir autenticar por senha em `localhost`.
+O servidor MySQL precisa estar instalado e em execução.
 
 ### 3. Executar os testes
 
