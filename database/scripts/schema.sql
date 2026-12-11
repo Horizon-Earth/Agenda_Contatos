@@ -1,6 +1,3 @@
-CREATE DATABASE IF NOT EXISTS agenda_contatos
-    CHARACTER SET utf8mb4;
-
 USE agenda_contatos;
 
 CREATE TABLE IF NOT EXISTS contatos (
