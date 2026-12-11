@@ -99,41 +99,6 @@ public class ContatoDAO {
         return contatos;
     }
 
-    public List<Contato> buscarPorNome(String texto) throws SQLException {
-        if (texto == null) {
-            throw new IllegalArgumentException("Informe o texto da busca.");
-        }
-
-        String busca = texto.trim().toLowerCase(Locale.ROOT);
-
-        if (busca.isEmpty()) {
-            return listar();
-        }
-
-        String sql = """
-                SELECT id, nome, telefone, email
-                FROM contatos
-                WHERE LOWER(nome) LIKE ?
-                ORDER BY nome ASC, id ASC
-                """;
-
-        List<Contato> contatos = new ArrayList<>();
-
-        try (Connection conexao = Conexao.conectar();
-             PreparedStatement comando = conexao.prepareStatement(sql)) {
-
-            comando.setString(1, "%" + busca + "%");
-
-            try (ResultSet resultado = comando.executeQuery()) {
-                while (resultado.next()) {
-                    contatos.add(mapearContato(resultado));
-                }
-            }
-        }
-
-        return contatos;
-    }
-
     public void editar(Contato contato) throws SQLException {
         if (contato == null) {
             throw new IllegalArgumentException("O contato não pode ser nulo.");
