@@ -13,7 +13,7 @@ if ! command -v java >/dev/null 2>&1; then
     exit 1
 fi
 
-VERSAO_JAVA=$(java -version 2>&1 | awk -F '"' '/version/ { print $2; exit }')
+VERSAO_JAVA=$(java -version 2>&1 | head -n 1 | cut -d '"' -f 2)
 VERSAO_MAJOR=${VERSAO_JAVA%%.*}
 
 if [ -z "$VERSAO_MAJOR" ] || [ "$VERSAO_MAJOR" -lt 17 ]; then
@@ -21,17 +21,42 @@ if [ -z "$VERSAO_MAJOR" ] || [ "$VERSAO_MAJOR" -lt 17 ]; then
     exit 1
 fi
 
+echo "Java $VERSAO_JAVA detectado."
+
 if ! command -v mvn >/dev/null 2>&1; then
     echo "ERRO: Maven não está instalado."
     exit 1
 fi
+
+if ! mvn -version >/dev/null 2>&1; then
+    echo "ERRO: Não foi possível executar o Maven."
+    exit 1
+fi
+
+echo "Maven disponível."
 
 if ! command -v mysql >/dev/null 2>&1; then
     echo "ERRO: Cliente MySQL não está instalado."
     exit 1
 fi
 
-read -r -s -p "Digite a senha para agenda_user: " DB_SENHA
+if ! mysql --version >/dev/null 2>&1; then
+    echo "ERRO: Não foi possível executar o cliente MySQL."
+    exit 1
+fi
+
+echo "Cliente MySQL disponível."
+
+echo "Verificando servidor MySQL..."
+
+if ! mysqladmin ping -h localhost --silent >/dev/null 2>&1; then
+    echo "ERRO: O servidor MySQL não está respondendo."
+    exit 1
+fi
+
+echo "Servidor MySQL disponível."
+
+read -r -s -p "Digite a senha do MySQL para agenda_user: " DB_SENHA
 echo
 
 if [ -z "$DB_SENHA" ]; then
@@ -39,29 +64,19 @@ if [ -z "$DB_SENHA" ]; then
     exit 1
 fi
 
-if [[ ! "$DB_SENHA" =~ ^[a-zA-Z0-9@#._-]+$ ]]; then
-    echo "ERRO: Use apenas letras, números e os caracteres @ # . _ - na senha."
+export DB_SENHA
+
+echo "Testando conexão com o banco..."
+
+if ! MYSQL_PWD="$DB_SENHA" mysql -u agenda_user -D agenda_contatos -e "SELECT 1;" >/dev/null 2>&1; then
+    echo "ERRO: Não foi possível conectar ao banco de dados."
     exit 1
 fi
 
-echo "Configurando banco de dados..."
+echo "Conexão estabelecida."
+echo "Preparando tabela..."
 
-mysql -u root -p <<EOF
-CREATE DATABASE IF NOT EXISTS agenda_contatos
-    CHARACTER SET utf8mb4;
-
-DROP USER IF EXISTS 'agenda_user'@'localhost';
-
-CREATE USER 'agenda_user'@'localhost'
-IDENTIFIED BY '$DB_SENHA';
-
-GRANT SELECT, INSERT, UPDATE, DELETE
-ON agenda_contatos.* TO 'agenda_user'@'localhost';
-
-SOURCE database/scripts/schema.sql;
-EOF
-
-export DB_SENHA
+MYSQL_PWD="$DB_SENHA" mysql -u agenda_user agenda_contatos < database/scripts/schema.sql
 
 echo "Banco de dados preparado."
 echo "Iniciando aplicação..."
