@@ -39,11 +39,10 @@ Disponibilizar uma aplicação para cadastrar e administrar contatos, aplicando 
 
 ### Requisitos
 
-- JDK 17 ou superior.
-- Maven.
-- MySQL Server instalado e em execução.
-- Cliente de linha de comando do MySQL (mysql e mysqladmin).
 - Bash.
+- Conexão com a internet caso seja necessário instalar dependências.
+- Instalação automática de dependências disponível para Ubuntu/Debian, Fedora, Arch Linux e macOS com Homebrew.
+- Em outros sistemas, Java 17+, Maven e MySQL Server com o cliente mysql devem ser instalados manualmente.
 
 ### 1. Clonar o repositório
 
@@ -70,7 +69,9 @@ Com a autenticação administrativa, o script:
 4. Executa o script **database/scripts/schema.sql** para garantir a existência da tabela **contatos**.
 5. Disponibiliza a senha de **agenda_user** à aplicação pela variável de ambiente **DB_SENHA** e inicia o JavaFX pelo Maven.
 
-O servidor MySQL precisa estar instalado e ativo, e o usuário **root** do MySQL deve permitir autenticação pela senha informada.
+Se alguma dependência estiver ausente, o script apresenta a lista e pergunta se o usuário deseja instalá-la. Se a resposta for negativa, nenhuma instalação é realizada e o script informa o que precisa ser instalado manualmente. A instalação automática utiliza o gerenciador de pacotes do sistema e pode solicitar autorização administrativa.
+
+Se o serviço MySQL estiver parado, o script também pergunta se deseja iniciá-lo. Na configuração do banco, é possível autenticar como root pela senha do MySQL ou, em instalações que utilizam autenticação por socket, pela autenticação administrativa do próprio sistema.
 
 ### 3. Executar os testes
 
