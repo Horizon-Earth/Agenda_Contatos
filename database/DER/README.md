@@ -16,4 +16,4 @@ erDiagram
     }
 ```
 
-[Arquivo editável no MySQL Workbench](Agenda_Contatos.mwb) · [Modelo lógico](../DL/README.md).
+[Arquivo editável no MySQL Workbench](Agenda_Contatos.mwb) · [Modelo lógico (PNG)](../DL/Agenda_Contatos_DL.png).

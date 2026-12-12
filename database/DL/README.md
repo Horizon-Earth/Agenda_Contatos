@@ -8,7 +8,7 @@ Banco: `agenda_contatos`. Tabela: `contatos`.
 
 ## Diagrama
 
-![Diagrama lógico da tabela contatos](Agenda_Contatos_DL.svg)
+![Diagrama lógico da tabela contatos](Agenda_Contatos_DL.png)
 
 ## Estrutura da tabela
 
