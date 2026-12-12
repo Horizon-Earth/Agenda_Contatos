@@ -1,62 +1,97 @@
-.root { 
-    -fx-font-family: "SansSerif"; 
-    -fx-font-size: 13px; 
-    -fx-background-color: #f3f6f8;
-    -fx-background-image: url("images/fundo.png");
-    -fx-background-repeat: no-repeat;
-    -fx-background-size: 200px auto;
-    -fx-background-position: right top;
+.agenda {
+    -fx-font-family: "SansSerif";
+    -fx-font-size: 13px;
+    -fx-base: #111a2b;
+    -fx-background-color: #080e19;
 }
-
-.label { 
-    -fx-text-fill: #263747; 
+.agenda .label { -fx-text-fill: #edf4ff; }
+.agenda .texto-secundario { -fx-text-fill: #a7b8d0; -fx-font-size: 12px; }
+.editor {
+    -fx-background-color: #101827;
+    -fx-border-color: transparent #23344d transparent transparent;
 }
-
-.marca { 
-    -fx-text-fill: #176d70; 
-    -fx-font-weight: bold; 
-    -fx-font-size: 12px; 
+.conteudo { -fx-background-color: #080e19; }
+.agenda .marca {
+    -fx-text-fill: #8bc1ff;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
 }
-
-.titulo { 
-    -fx-font-size: 28px; 
-    -fx-font-weight: bold; 
+.agenda .titulo-editor { -fx-font-size: 23px; -fx-font-weight: bold; }
+.agenda .titulo { -fx-font-size: 26px; -fx-font-weight: bold; }
+.destaque {
+    -fx-background-color: linear-gradient(to right, #111c31, #152e52);
+    -fx-background-radius: 13;
+    -fx-border-color: #243f61;
+    -fx-border-radius: 13;
 }
-
-.text-field { 
-    -fx-background-color: white; 
-    -fx-border-color: #ced8df; 
-    -fx-border-radius: 5; 
-    -fx-background-radius: 5; 
-    -fx-padding: 9; 
+.globo-halo { -fx-fill: #1d3c63; -fx-stroke: #284d7a; }
+.globo-disco { -fx-fill: linear-gradient(to bottom right, #427bc5, #142b4e); -fx-stroke: #629bed; }
+.globo-linha { -fx-fill: transparent; -fx-stroke: #82b4f4; -fx-opacity: 0.7; }
+.globo-orbita { -fx-fill: transparent; -fx-stroke: #a8d0ff; -fx-stroke-width: 1.2; -fx-opacity: 0.85; }
+.globo-estrela { -fx-fill: #d9ecff; }
+.agenda .rotulo { -fx-text-fill: #c4d6ed; -fx-font-size: 12px; -fx-font-weight: bold; }
+.agenda .text-field {
+    -fx-background-color: #0b1322;
+    -fx-background-radius: 8;
+    -fx-border-color: #354c68;
+    -fx-border-radius: 8;
+    -fx-text-fill: #edf4ff;
+    -fx-prompt-text-fill: #91a8c6;
+    -fx-highlight-fill: #275887;
+    -fx-highlight-text-fill: white;
+    -fx-padding: 9 11;
 }
-
-.text-field:focused { 
-    -fx-border-color: #176d70; 
+.agenda .text-field:focused { -fx-border-color: #74b4ff; }
+.agenda .busca { -fx-background-radius: 18; -fx-border-radius: 18; -fx-padding: 9 14; }
+.agenda .button {
+    -fx-background-color: #182943;
+    -fx-background-radius: 8;
+    -fx-border-color: #355071;
+    -fx-border-radius: 8;
+    -fx-text-fill: #e5effe;
+    -fx-font-weight: bold;
+    -fx-padding: 8 10;
+    -fx-cursor: hand;
 }
-
-.button { 
-    -fx-background-color: #e1e9ed; 
-    -fx-background-radius: 5; 
-    -fx-padding: 9 14; 
-    -fx-cursor: hand; 
+.agenda .button:hover { -fx-background-color: #233a58; }
+.agenda .button:focused { -fx-border-color: #9ecaff; }
+.agenda .primario { -fx-background-color: #77b4ff; -fx-border-color: #77b4ff; -fx-text-fill: #0a1829; }
+.agenda .primario:hover { -fx-background-color: #9bc9ff; }
+.agenda .primario:focused { -fx-border-color: #ffffff; }
+.agenda .fantasma { -fx-background-color: #101b2e; }
+.agenda .perigo { -fx-text-fill: #ffc1c7; }
+.agenda .button:disabled { -fx-opacity: 0.56; -fx-cursor: default; }
+.agenda .mensagem {
+    -fx-background-color: #13233b;
+    -fx-background-radius: 8;
+    -fx-text-fill: #c8defa;
+    -fx-font-size: 12px;
+    -fx-padding: 8 10;
 }
-
-.button:hover { 
-    -fx-background-color: #cfdde2;
+.agenda .contador {
+    -fx-background-color: #172b48;
+    -fx-background-radius: 15;
+    -fx-text-fill: #b8d9ff;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 7 10;
 }
-
-.primario { 
-    -fx-background-color: #176d70; 
-    -fx-text-fill: white; 
+.agenda .table-view {
+    -fx-background-color: #101b2d;
+    -fx-background-radius: 10;
+    -fx-border-color: #263b58;
+    -fx-border-radius: 10;
+    -fx-padding: 3;
+    -fx-table-cell-border-color: transparent;
 }
-
-.primario:hover { 
-    -fx-background-color: #12575a; 
-}
-
-.table-view { 
-    -fx-background-color: white; 
-    -fx-border-color: #ced8df; 
-}
-
+.agenda .table-view:focused { -fx-border-color: #6aa9ef; }
+.agenda .table-view .column-header-background { -fx-background-color: #17263d; -fx-background-radius: 6 6 0 0; }
+.agenda .table-view .column-header, .agenda .table-view .filler { -fx-background-color: transparent; -fx-size: 37; }
+.agenda .table-view .column-header .label { -fx-alignment: CENTER_LEFT; -fx-padding: 0 9; -fx-text-fill: #c6dcf9; }
+.agenda .table-row-cell { -fx-background-color: #101b2d; -fx-cell-size: 38; }
+.agenda .table-row-cell:odd { -fx-background-color: #132039; }
+.agenda .table-row-cell:filled:hover { -fx-background-color: #203750; }
+.agenda .table-row-cell:filled:selected { -fx-background-color: #275587; }
+.agenda .table-cell { -fx-text-fill: #edf4ff; -fx-alignment: CENTER_LEFT; -fx-padding: 0 9; }
+.agenda .vazio-titulo { -fx-font-size: 15px; -fx-font-weight: bold; }
+.agenda .estado-vazio { -fx-padding: 12; }
