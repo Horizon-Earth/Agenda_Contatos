@@ -32,15 +32,25 @@ detectar_sistema
 FALTA_JAVA=false
 FALTA_MAVEN=false
 FALTA_MYSQL=false
+FALTA_SERVIDOR=false
 java_ok || FALTA_JAVA=true
 command -v mvn >/dev/null 2>&1 || FALTA_MAVEN=true
 command -v mysql >/dev/null 2>&1 && command -v mysqladmin >/dev/null 2>&1 || FALTA_MYSQL=true
 
-if [[ "$FALTA_JAVA" == true || "$FALTA_MAVEN" == true || "$FALTA_MYSQL" == true ]]; then
+case "$SISTEMA" in
+    debian) dpkg-query -W -f='${Status}' mysql-server 2>/dev/null | grep -q "install ok installed" || FALTA_SERVIDOR=true ;;
+    fedora) rpm -q mysql-server >/dev/null 2>&1 || FALTA_SERVIDOR=true ;;
+    arch) pacman -Q mysql >/dev/null 2>&1 || FALTA_SERVIDOR=true ;;
+    macos) brew list --versions mysql >/dev/null 2>&1 || FALTA_SERVIDOR=true ;;
+    *) FALTA_SERVIDOR=true ;;
+esac
+
+if [[ "$FALTA_JAVA" == true || "$FALTA_MAVEN" == true || "$FALTA_MYSQL" == true || "$FALTA_SERVIDOR" == true ]]; then
     echo "Dependências ausentes:"
     [[ "$FALTA_JAVA" == true ]] && echo "- Java 17 ou superior"
     [[ "$FALTA_MAVEN" == true ]] && echo "- Maven"
     [[ "$FALTA_MYSQL" == true ]] && echo "- Cliente MySQL"
+    [[ "$FALTA_SERVIDOR" == true ]] && echo "- MySQL Server"
     read -r -p "Deseja instalar as dependências ausentes? (s/n): " RESPOSTA
     if [[ "$RESPOSTA" != "s" && "$RESPOSTA" != "S" ]]; then
         echo "Instalação cancelada. Nenhuma dependência foi instalada."
@@ -52,7 +62,7 @@ if [[ "$FALTA_JAVA" == true || "$FALTA_MAVEN" == true || "$FALTA_MYSQL" == true 
             PACOTES=()
             [[ "$FALTA_JAVA" == true ]] && PACOTES+=(openjdk-17-jdk)
             [[ "$FALTA_MAVEN" == true ]] && PACOTES+=(maven)
-            [[ "$FALTA_MYSQL" == true ]] && PACOTES+=(mysql-server default-mysql-client)
+            [[ "$FALTA_MYSQL" == true || "$FALTA_SERVIDOR" == true ]] && PACOTES+=(mysql-server default-mysql-client)
             sudo apt-get update
             sudo apt-get install -y "${PACOTES[@]}"
             ;;
@@ -60,21 +70,21 @@ if [[ "$FALTA_JAVA" == true || "$FALTA_MAVEN" == true || "$FALTA_MYSQL" == true 
             PACOTES=()
             [[ "$FALTA_JAVA" == true ]] && PACOTES+=(java-17-openjdk-devel)
             [[ "$FALTA_MAVEN" == true ]] && PACOTES+=(maven)
-            [[ "$FALTA_MYSQL" == true ]] && PACOTES+=(mysql-server mysql)
+            [[ "$FALTA_MYSQL" == true || "$FALTA_SERVIDOR" == true ]] && PACOTES+=(mysql-server mysql)
             sudo dnf install -y "${PACOTES[@]}"
             ;;
         arch)
             PACOTES=()
             [[ "$FALTA_JAVA" == true ]] && PACOTES+=(jdk17-openjdk)
             [[ "$FALTA_MAVEN" == true ]] && PACOTES+=(maven)
-            [[ "$FALTA_MYSQL" == true ]] && PACOTES+=(mysql)
+            [[ "$FALTA_MYSQL" == true || "$FALTA_SERVIDOR" == true ]] && PACOTES+=(mysql)
             sudo pacman -Sy --needed "${PACOTES[@]}"
             ;;
         macos)
             command -v brew >/dev/null 2>&1 || { echo "Instale o Homebrew primeiro: https://brew.sh"; exit 1; }
             [[ "$FALTA_JAVA" == true ]] && brew install openjdk@17
             [[ "$FALTA_MAVEN" == true ]] && brew install maven
-            [[ "$FALTA_MYSQL" == true ]] && brew install mysql
+            [[ "$FALTA_MYSQL" == true || "$FALTA_SERVIDOR" == true ]] && brew install mysql
             if brew list --versions openjdk@17 >/dev/null 2>&1; then
                 export JAVA_HOME="$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home"
                 export PATH="$JAVA_HOME/bin:$PATH"
@@ -111,8 +121,25 @@ if ! command -v mysql >/dev/null 2>&1 || ! command -v mysqladmin >/dev/null 2>&1
 fi
 
 if ! mysqladmin ping -h localhost --silent >/dev/null 2>&1; then
-    echo "ERRO: O servidor MySQL não está respondendo."
-    exit 1
+    echo
+    echo "O serviço MySQL não está em execução."
+    read -r -p "Deseja tentar iniciá-lo agora? (s/n): " INICIAR_MYSQL
+    if [[ "$INICIAR_MYSQL" == "s" || "$INICIAR_MYSQL" == "S" ]]; then
+        case "$SISTEMA" in
+            macos) brew services start mysql ;;
+            debian) sudo systemctl start mysql ;;
+            fedora) sudo systemctl start mysqld ;;
+            arch) sudo systemctl start mysqld ;;
+            *) echo "Inicie o serviço MySQL manualmente."; exit 1 ;;
+        esac
+    else
+        echo "Inicie o serviço MySQL e execute ./iniciar.sh novamente."
+        exit 1
+    fi
+    if ! mysqladmin ping -h localhost --silent >/dev/null 2>&1; then
+        echo "ERRO: O servidor MySQL continua sem responder."
+        exit 1
+    fi
 fi
 
 echo "Solicitando acesso administrativo ao MySQL..."
@@ -151,10 +178,23 @@ password="$SENHA_ROOT_OPCOES"
 host=localhost
 EOF
 
+MODO_ADMIN="senha"
 if ! mysql --defaults-extra-file="$ARQUIVO_CREDENCIAIS" -e "SELECT 1;" >/dev/null 2>&1; then
-    echo "ERRO: Não foi possível autenticar como root."
-    exit 1
+    if sudo mysql -e "SELECT 1;" >/dev/null 2>&1; then
+        MODO_ADMIN="sistema"
+    else
+        echo "ERRO: Não foi possível autenticar como root pela senha informada nem pela autenticação do sistema."
+        exit 1
+    fi
 fi
+
+mysql_admin() {
+    if [[ "$MODO_ADMIN" == "sistema" ]]; then
+        sudo mysql "$@"
+    else
+        mysql --defaults-extra-file="$ARQUIVO_CREDENCIAIS" "$@"
+    fi
+}
 
 cat > "$ARQUIVO_SQL" <<EOF
 CREATE DATABASE IF NOT EXISTS agenda_contatos;
@@ -171,7 +211,7 @@ EOF
 
 echo "Configurando banco de dados..."
 
-mysql --defaults-extra-file="$ARQUIVO_CREDENCIAIS" < "$ARQUIVO_SQL"
+mysql_admin < "$ARQUIVO_SQL"
 
 cat > "$ARQUIVO_CREDENCIAIS" <<EOF
 [client]
