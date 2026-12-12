@@ -41,7 +41,13 @@ case "$SISTEMA" in
     debian) dpkg-query -W -f='${Status}' mysql-server 2>/dev/null | grep -q "install ok installed" || FALTA_SERVIDOR=true ;;
     fedora) rpm -q mysql-server >/dev/null 2>&1 || FALTA_SERVIDOR=true ;;
     arch) pacman -Q mariadb >/dev/null 2>&1 || FALTA_SERVIDOR=true ;;
-    macos) brew list --versions mysql >/dev/null 2>&1 || FALTA_SERVIDOR=true ;;
+    macos)
+        if command -v brew >/dev/null 2>&1; then
+            brew list --versions mysql >/dev/null 2>&1 || FALTA_SERVIDOR=true
+        elif ! command -v mysqld >/dev/null 2>&1; then
+            FALTA_SERVIDOR=true
+        fi
+        ;;
     *)
         if ! command -v mysqld >/dev/null 2>&1 && ! command -v mariadbd >/dev/null 2>&1; then
             FALTA_SERVIDOR=true
@@ -151,7 +157,7 @@ fi
 
 echo "Solicitando acesso administrativo ao MySQL..."
 
-read -r -s -p "Digite a senha do MySQL para root: " SENHA_ROOT
+read -r -s -p "Digite a senha do MySQL para root (ou pressione Enter se usar autenticação pelo sistema): " SENHA_ROOT
 echo
 
 read -r -s -p "Digite a senha para agenda_user: " DB_SENHA
