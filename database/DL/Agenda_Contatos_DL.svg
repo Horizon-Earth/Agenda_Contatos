@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+  <rect width="900" height="520" fill="#f4f6f8"/>
+  <text x="450" y="58" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#172033">MODELO LÓGICO — AGENDA DE CONTATOS</text>
+  <text x="450" y="88" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#586174">Banco de dados: agenda_contatos</text>
+  <rect x="190" y="125" width="520" height="320" rx="12" fill="#ffffff" stroke="#26364a" stroke-width="2"/>
+  <path d="M202 125 H698 Q710 125 710 137 V184 H190 V137 Q190 125 202 125" fill="#26364a"/>
+  <text x="450" y="163" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff">CONTATOS</text>
+  <rect x="210" y="199" width="480" height="48" rx="6" fill="#e9eef5"/>
+  <text x="230" y="229" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#26364a">CHAVE</text>
+  <text x="330" y="229" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#26364a">CAMPO</text>
+  <text x="485" y="229" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#26364a">TIPO</text>
+  <text x="625" y="229" font-family="Arial, sans-serif" font-size="16" font-weight="700" fill="#26364a">REGRA</text>
+  <g font-family="Arial, sans-serif" font-size="16" fill="#172033">
+    <path d="M210 258 H690 M210 308 H690 M210 358 H690 M210 408 H690" stroke="#d8dee8" stroke-width="1"/>
+    <text x="230" y="289" font-weight="700" fill="#9a5b00">PK</text><text x="330" y="289">id</text><text x="485" y="289">INT</text><text x="625" y="289">AUTO_INCREMENT</text>
+    <text x="330" y="339">nome</text><text x="485" y="339">VARCHAR(100)</text><text x="625" y="339">NOT NULL</text>
+    <text x="330" y="389">telefone</text><text x="485" y="389">VARCHAR(20)</text><text x="625" y="389">NOT NULL</text>
+    <text x="330" y="439">email</text><text x="485" y="439">VARCHAR(100)</text><text x="625" y="439">NULL</text>
+  </g>
+  <text x="450" y="485" text-anchor="middle" font-family="Arial, sans-serif" font-size="14" fill="#586174">Uma tabela · Sem chaves estrangeiras ou relacionamentos</text>
+</svg>

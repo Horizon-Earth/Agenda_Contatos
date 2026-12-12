@@ -10,6 +10,7 @@ Modelagem e estrutura do banco de dados; reúne DER, diagrama lógico e scripts 
 
 | Pasta | O que você encontra |
 | :--- | :--- |
-| [DER/](DER/README.md) | Diagramas Entidade-Relacionamento e arquivos editáveis de modelagem do banco. |
-| [Diagrama lógico (PNG)](DL/Agenda_Contatos_DL.png) | Diagrama lógico, tabelas, campos, chaves e relacionamentos do banco. |
+| [DER/](DER/README.md) | Diagrama Entidade-Relacionamento e arquivos editáveis de modelagem do banco. |
+| [DL/](DL/README.md) | Diagrama lógico, estrutura das tabelas, campos e chaves. |
+| [Diagrama lógico (PNG)](DL/Agenda_Contatos_DL.png) | Visualização direta do diagrama lógico. |
 | [scripts/](scripts/README.md) | Scripts SQL para criação, alteração e carga de dados do banco. |
