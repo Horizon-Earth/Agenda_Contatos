@@ -8,8 +8,87 @@ echo "=================================="
 echo "       AGENDA DE CONTATOS"
 echo "=================================="
 
-if ! command -v java >/dev/null 2>&1; then
-    echo "ERRO: Java não está instalado."
+detectar_sistema() {
+    if [[ "$OSTYPE" == "darwin"* ]]; then
+        SISTEMA="macos"
+    elif [[ -r /etc/os-release ]]; then
+        . /etc/os-release
+        case "$ID" in
+            ubuntu|debian|linuxmint|pop) SISTEMA="debian" ;;
+            fedora) SISTEMA="fedora" ;;
+            arch|manjaro|endeavouros) SISTEMA="arch" ;;
+        esac
+    fi
+}
+
+java_ok() {
+    command -v java >/dev/null 2>&1 || return 1
+    VERSAO=$(java -version 2>&1 | awk -F '"' '/version/ {print $2; exit}')
+    MAJOR=$(echo "$VERSAO" | sed 's/^1\.//' | cut -d. -f1)
+    [[ "$MAJOR" =~ ^[0-9]+$ ]] && (( MAJOR >= 17 ))
+}
+
+detectar_sistema
+FALTA_JAVA=false
+FALTA_MAVEN=false
+FALTA_MYSQL=false
+java_ok || FALTA_JAVA=true
+command -v mvn >/dev/null 2>&1 || FALTA_MAVEN=true
+command -v mysql >/dev/null 2>&1 && command -v mysqladmin >/dev/null 2>&1 || FALTA_MYSQL=true
+
+if [[ "$FALTA_JAVA" == true || "$FALTA_MAVEN" == true || "$FALTA_MYSQL" == true ]]; then
+    echo "Dependências ausentes:"
+    [[ "$FALTA_JAVA" == true ]] && echo "- Java 17 ou superior"
+    [[ "$FALTA_MAVEN" == true ]] && echo "- Maven"
+    [[ "$FALTA_MYSQL" == true ]] && echo "- Cliente MySQL"
+    read -r -p "Deseja instalar as dependências ausentes? (s/n): " RESPOSTA
+    if [[ "$RESPOSTA" != "s" && "$RESPOSTA" != "S" ]]; then
+        echo "Instalação cancelada. Nenhuma dependência foi instalada."
+        exit 0
+    fi
+
+    case "$SISTEMA" in
+        debian)
+            PACOTES=()
+            [[ "$FALTA_JAVA" == true ]] && PACOTES+=(openjdk-17-jdk)
+            [[ "$FALTA_MAVEN" == true ]] && PACOTES+=(maven)
+            [[ "$FALTA_MYSQL" == true ]] && PACOTES+=(mysql-server default-mysql-client)
+            sudo apt-get update
+            sudo apt-get install -y "${PACOTES[@]}"
+            ;;
+        fedora)
+            PACOTES=()
+            [[ "$FALTA_JAVA" == true ]] && PACOTES+=(java-17-openjdk-devel)
+            [[ "$FALTA_MAVEN" == true ]] && PACOTES+=(maven)
+            [[ "$FALTA_MYSQL" == true ]] && PACOTES+=(mysql-server mysql)
+            sudo dnf install -y "${PACOTES[@]}"
+            ;;
+        arch)
+            PACOTES=()
+            [[ "$FALTA_JAVA" == true ]] && PACOTES+=(jdk17-openjdk)
+            [[ "$FALTA_MAVEN" == true ]] && PACOTES+=(maven)
+            [[ "$FALTA_MYSQL" == true ]] && PACOTES+=(mysql)
+            sudo pacman -Sy --needed "${PACOTES[@]}"
+            ;;
+        macos)
+            command -v brew >/dev/null 2>&1 || { echo "Instale o Homebrew primeiro: https://brew.sh"; exit 1; }
+            [[ "$FALTA_JAVA" == true ]] && brew install openjdk@17
+            [[ "$FALTA_MAVEN" == true ]] && brew install maven
+            [[ "$FALTA_MYSQL" == true ]] && brew install mysql
+            if brew list --versions openjdk@17 >/dev/null 2>&1; then
+                export JAVA_HOME="$(brew --prefix openjdk@17)/libexec/openjdk.jdk/Contents/Home"
+                export PATH="$JAVA_HOME/bin:$PATH"
+            fi
+            ;;
+        *)
+            echo "Sistema não suportado para instalação automática. Instale as dependências manualmente."
+            exit 1
+            ;;
+    esac
+fi
+
+if ! java_ok || ! command -v mvn >/dev/null 2>&1 || ! command -v mysql >/dev/null 2>&1 || ! command -v mysqladmin >/dev/null 2>&1; then
+    echo "ERRO: ainda há dependências ausentes. Verifique a instalação."
     exit 1
 fi
 
