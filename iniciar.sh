@@ -157,7 +157,7 @@ fi
 
 echo "Solicitando acesso administrativo ao MySQL..."
 
-read -r -s -p "Digite a senha do MySQL para root (ou pressione Enter se usar autenticação pelo sistema): " SENHA_ROOT
+read -r -s -p "Digite a senha do MySQL para root (pressione Enter somente se usar autenticação pelo sistema): " SENHA_ROOT
 echo
 
 read -r -s -p "Digite a senha para agenda_user: " DB_SENHA
