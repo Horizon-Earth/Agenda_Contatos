@@ -40,9 +40,13 @@ command -v mysql >/dev/null 2>&1 && command -v mysqladmin >/dev/null 2>&1 || FAL
 case "$SISTEMA" in
     debian) dpkg-query -W -f='${Status}' mysql-server 2>/dev/null | grep -q "install ok installed" || FALTA_SERVIDOR=true ;;
     fedora) rpm -q mysql-server >/dev/null 2>&1 || FALTA_SERVIDOR=true ;;
-    arch) pacman -Q mysql >/dev/null 2>&1 || FALTA_SERVIDOR=true ;;
+    arch) pacman -Q mariadb >/dev/null 2>&1 || FALTA_SERVIDOR=true ;;
     macos) brew list --versions mysql >/dev/null 2>&1 || FALTA_SERVIDOR=true ;;
-    *) FALTA_SERVIDOR=true ;;
+    *)
+        if ! command -v mysqld >/dev/null 2>&1 && ! command -v mariadbd >/dev/null 2>&1; then
+            FALTA_SERVIDOR=true
+        fi
+        ;;
 esac
 
 if [[ "$FALTA_JAVA" == true || "$FALTA_MAVEN" == true || "$FALTA_MYSQL" == true || "$FALTA_SERVIDOR" == true ]]; then
@@ -77,8 +81,11 @@ if [[ "$FALTA_JAVA" == true || "$FALTA_MAVEN" == true || "$FALTA_MYSQL" == true 
             PACOTES=()
             [[ "$FALTA_JAVA" == true ]] && PACOTES+=(jdk17-openjdk)
             [[ "$FALTA_MAVEN" == true ]] && PACOTES+=(maven)
-            [[ "$FALTA_MYSQL" == true || "$FALTA_SERVIDOR" == true ]] && PACOTES+=(mysql)
+            [[ "$FALTA_MYSQL" == true || "$FALTA_SERVIDOR" == true ]] && PACOTES+=(mariadb)
             sudo pacman -Sy --needed "${PACOTES[@]}"
+            if [[ "$FALTA_SERVIDOR" == true && ! -d /var/lib/mysql/mysql ]]; then
+                sudo mariadb-install-db --user=mysql --basedir=/usr --datadir=/var/lib/mysql
+            fi
             ;;
         macos)
             command -v brew >/dev/null 2>&1 || { echo "Instale o Homebrew primeiro: https://brew.sh"; exit 1; }
@@ -129,7 +136,7 @@ if ! mysqladmin ping -h localhost --silent >/dev/null 2>&1; then
             macos) brew services start mysql ;;
             debian) sudo systemctl start mysql ;;
             fedora) sudo systemctl start mysqld ;;
-            arch) sudo systemctl start mysqld ;;
+            arch) sudo systemctl start mariadb ;;
             *) echo "Inicie o serviço MySQL manualmente."; exit 1 ;;
         esac
     else
